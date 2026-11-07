@@ -1,0 +1,5 @@
+# Redirects for legacy routes
+/about-us /#about 301
+/competitions /#competitions 301
+/expo /#tech-expo 301
+/visitors /#delegates 301
