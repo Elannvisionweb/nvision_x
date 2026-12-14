@@ -87,7 +87,7 @@ export const competitions = {
 };
 
 export const whyAttend = {
-  title: "Why Attend nVisionX ’27?",
+  title: "Why Attend?",
   items: [
     {
       title: "Industry and Research Insights",

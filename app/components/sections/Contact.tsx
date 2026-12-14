@@ -117,7 +117,7 @@ export default function Contact() {
               <RegisterButton kind="delegate" className="btn btn-ink btn-lg">
                 {cta.delegate}
               </RegisterButton>
-              <RegisterButton kind="exhibitor" className="btn btn-ghost-dark btn-lg">
+              <RegisterButton kind="exhibitor" className="btn btn-blue btn-lg">
                 {cta.exhibitor}
               </RegisterButton>
             </div>

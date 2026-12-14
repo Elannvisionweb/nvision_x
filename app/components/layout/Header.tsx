@@ -121,7 +121,7 @@ export default function Header() {
             <RegisterButton kind="delegate" icon={false} className="btn btn-lime btn-sm hidden md:inline-flex">
               {cta.delegate}
             </RegisterButton>
-            <RegisterButton kind="exhibitor" icon={false} className="btn btn-ghost-light btn-sm hidden md:inline-flex">
+            <RegisterButton kind="exhibitor" icon={false} className="btn btn-blue btn-sm hidden md:inline-flex">
               {cta.exhibitor}
             </RegisterButton>
             <RegisterButton kind="chooser" icon={false} className="btn btn-lime btn-sm md:hidden">

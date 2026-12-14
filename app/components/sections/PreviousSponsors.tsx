@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import PixelEdge from "../ui/PixelEdge";
 import SectionHeader from "../ui/SectionHeader";
 import { previousSponsors as copy } from "@/content/copy";
 import { previousSponsors, type Sponsor } from "@/content/sponsors";
@@ -16,7 +17,8 @@ function opticalWidth(sponsor: Sponsor): number {
 
 export default function PreviousSponsors() {
   return (
-    <section id="previous-sponsors" aria-labelledby="previous-sponsors-title" className="relative bg-paper py-24 sm:py-32">
+    <section id="previous-sponsors" aria-labelledby="previous-sponsors-title" className="relative bg-lilac py-24 sm:py-32">
+      <PixelEdge color="var(--color-lilac)" seed={29} />
       <div className="shell">
         <SectionHeader
           id="previous-sponsors-title"
@@ -24,8 +26,8 @@ export default function PreviousSponsors() {
           label="Inaugural edition · nVisionX ’26"
           title={copy.title}
           layout="split"
-          eyebrowClassName="text-stone"
-          intro={<p className="text-stone">{copy.body}</p>}
+          eyebrowClassName="text-ink/70"
+          intro={<p className="text-ink/75">{copy.body}</p>}
         />
 
         <ul className="mt-16 grid grid-cols-2 gap-3 sm:mt-20 md:grid-cols-4 md:grid-rows-3">

@@ -11,12 +11,12 @@ export default function Highlights() {
   const total = highlightItems.length;
 
   return (
-    <section id="highlights" aria-labelledby="highlights-title" className="theme-dark grain relative bg-ink py-24 text-cloud sm:py-32">
+    <section id="highlights" data-nav="about" aria-labelledby="highlights-title" className="theme-dark grain relative bg-ink py-24 text-cloud sm:py-32">
       <PixelEdge color="var(--color-ink)" seed={33} />
       <div className="shell">
         <SectionHeader
           id="highlights-title"
-          index="10"
+          index="02"
           label="Archive · Inaugural edition"
           title={highlights.title}
           layout="split"

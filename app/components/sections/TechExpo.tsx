@@ -15,7 +15,7 @@ export default function TechExpo() {
         <div className="lg:col-span-5">
           <SectionHeader
             id="tech-expo-title"
-            index="05"
+            index="06"
             label="Tech Expo"
             title="The nVisionX Tech Expo"
             titleClassName="max-w-[11ch]"
@@ -28,7 +28,7 @@ export default function TechExpo() {
             ))}
           </div>
           <div data-reveal="" style={{ "--i": 4 } as React.CSSProperties} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <RegisterButton kind="exhibitor" className="btn btn-ink btn-lg">
+            <RegisterButton kind="exhibitor" className="btn btn-blue btn-lg">
               {cta.exhibitor}
             </RegisterButton>
             <Link href="/#why-exhibit" className="link-line">

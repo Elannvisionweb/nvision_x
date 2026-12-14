@@ -17,13 +17,13 @@ const options = [
     kind: "delegate" as const,
     label: cta.delegate,
     note: "Participate in the summit as an attendee.",
-    className: "bg-blue text-cloud",
+    className: "bg-lime text-ink",
   },
   {
     kind: "exhibitor" as const,
     label: cta.exhibitor,
     note: "Showcase your organisation at the Tech Expo.",
-    className: "bg-violet text-cloud",
+    className: "bg-blue text-cloud",
   },
 ];
 

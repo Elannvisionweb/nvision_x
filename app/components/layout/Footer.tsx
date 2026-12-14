@@ -24,7 +24,7 @@ export default function Footer() {
               <RegisterButton kind="delegate" className="btn btn-lime btn-sm">
                 {cta.delegate}
               </RegisterButton>
-              <RegisterButton kind="exhibitor" className="btn btn-ghost-light btn-sm">
+              <RegisterButton kind="exhibitor" className="btn btn-blue btn-sm">
                 {cta.exhibitor}
               </RegisterButton>
             </div>

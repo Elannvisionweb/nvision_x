@@ -78,7 +78,7 @@ export default function MenuDialog({ open, onClose, current, getReturnFocus }: P
                 <RegisterButton kind="delegate" className="btn btn-lime btn-lg w-full justify-between" onOpen={onClose} delay={300}>
                   {cta.delegate}
                 </RegisterButton>
-                <RegisterButton kind="exhibitor" className="btn btn-ghost-light btn-lg w-full justify-between" onOpen={onClose} delay={300}>
+                <RegisterButton kind="exhibitor" className="btn btn-blue btn-lg w-full justify-between" onOpen={onClose} delay={300}>
                   {cta.exhibitor}
                 </RegisterButton>
               </div>

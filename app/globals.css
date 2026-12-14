@@ -18,7 +18,8 @@
   --color-blue: #2a34f5;
   --color-cobalt: #141b8f;
   --color-violet: #7b3df0;
-  --color-iris: #5b5be8;
+  /* Moodboard periwinkle, a hair deeper so lime text still reads on it. */
+  --color-iris: #5856e6;
   --color-lilac: #c3aaff;
   --color-lime: #d4ff3a;
   --color-moss: #a6e21b;
@@ -37,6 +38,9 @@
 }
 
 :root {
+  /* Keep the designed colours: the documented opt-out from browser
+     auto-darkening (Chrome Auto Dark Theme). */
+  color-scheme: only light;
   --header-h: 4.5rem;
   --gutter: clamp(1rem, 4vw, 3.5rem);
   --focus: var(--color-blue);
@@ -113,7 +117,8 @@
   }
 
   .theme-violet,
-  .theme-blue {
+  .theme-blue,
+  .theme-iris {
     --focus: var(--color-lime);
   }
 
@@ -347,6 +352,14 @@
     --btn-bg: var(--color-violet);
     --btn-fg: var(--color-cloud);
     --btn-fill: var(--color-ink);
+    --btn-fg-hover: var(--color-cloud);
+  }
+
+  /* "Register as an Exhibitor" — blue everywhere it appears. */
+  .btn-blue {
+    --btn-bg: var(--color-blue);
+    --btn-fg: var(--color-cloud);
+    --btn-fill: var(--color-violet);
     --btn-fg-hover: var(--color-cloud);
   }
 
@@ -942,13 +955,6 @@
     transform: none;
   }
 
-  /* Scroll-scrubbed words (--sp is set by MotionRuntime, 0 → 1). */
-  [data-scrub] .sw {
-    --q: clamp(0, calc((var(--sp, 1) - 0.12) * 2.1), 1);
-    opacity: calc(0.16 + 0.84 * clamp(0, calc(var(--q) * var(--n) - var(--k)), 1));
-    transition: opacity 0.15s linear;
-  }
-
   /* Scroll-linked parallax (range in px via --pr). */
   [data-parallax] {
     transform: translate3d(0, calc((var(--sp, 0.5) - 0.5) * var(--pr, 80px)), 0);
@@ -1004,10 +1010,17 @@
     transform: scaleY(var(--prog));
   }
 
-  .timeline-node {
+  .timeline > li {
     --on: clamp(0, calc((var(--prog) * var(--n) - var(--k)) * 3), 1);
+  }
+
+  .timeline-node {
     opacity: var(--on);
     transform: scale(calc(0.5 + 0.5 * var(--on)));
+  }
+
+  .timeline-num {
+    color: color-mix(in oklab, var(--color-ink) calc(var(--on) * 100%), var(--color-cloud));
   }
 
   /* Hero intro (pure CSS so it runs before hydration). */
@@ -1195,10 +1208,6 @@
   transform: scaleX(0) !important;
 }
 
-[data-motion="off"] [data-scrub] .sw {
-  opacity: 1 !important;
-}
-
 [data-motion="off"] .timeline {
   --prog: 1 !important;
 }
@@ -1234,10 +1243,6 @@
 
   [data-reveal="wipe"]::after {
     transform: scaleX(0) !important;
-  }
-
-  [data-scrub] .sw {
-    opacity: 1 !important;
   }
 
   .timeline {

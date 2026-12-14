@@ -4,7 +4,6 @@ import ImpactGrid from "../motion/ImpactGrid";
 import MotionToggle from "../motion/MotionToggle";
 import RegisterButton from "../registration/RegisterButton";
 import { EventDate } from "../ui/Placeholder";
-import { ScrubWords } from "../ui/Words";
 import { hero } from "@/content/copy";
 import { cta, site } from "@/content/site";
 
@@ -14,11 +13,11 @@ const css = (vars: Record<string, string | number>) => vars as React.CSSProperti
  * Opening sequence (≈1.8s, pure CSS so it plays before hydration):
  * copy rises in → the living X assembles → a lime bar sweeps across the
  * wordmark and uncovers it. On the first scroll the X sinks back, the copy
- * lifts away and the wordmark drifts, handing over to the summit statement.
+ * lifts away and the wordmark drifts, handing over to About the Summit.
  */
 export default function Hero() {
   return (
-    <section id="top" data-nav="top" aria-labelledby="hero-title" className="theme-dark grain relative isolate overflow-hidden bg-ink text-cloud">
+    <section id="top" data-nav="top" aria-labelledby="hero-title" className="theme-dark grain relative isolate overflow-hidden bg-ink pb-[calc(100vw/12_+_1.5rem)] text-cloud">
       {/* Technical grid + light fields */}
       <div aria-hidden="true" className="tech-grid pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" />
       <div
@@ -76,7 +75,7 @@ export default function Hero() {
               <RegisterButton kind="delegate" className="btn btn-lime btn-lg">
                 {cta.delegate}
               </RegisterButton>
-              <RegisterButton kind="exhibitor" className="btn btn-ghost-light btn-lg">
+              <RegisterButton kind="exhibitor" className="btn btn-blue btn-lg">
                 {cta.exhibitor}
               </RegisterButton>
             </div>
@@ -129,21 +128,6 @@ export default function Hero() {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Supporting statement — words light up as you scroll */}
-      <div className="shell relative pb-32 pt-24 sm:pb-40 sm:pt-32">
-        <p className="eyebrow text-cloud/60" data-reveal="">
-          <span className="eyebrow-index">00</span>
-          The summit
-        </p>
-        <p
-          data-scroll=""
-          data-scrub=""
-          className="mt-8 max-w-[22ch] text-[clamp(1.75rem,4.2vw,4rem)] font-medium leading-[1.08] tracking-[-0.04em] sm:max-w-[26ch]"
-        >
-          <ScrubWords text={hero.supporting} />
-        </p>
       </div>
     </section>
   );

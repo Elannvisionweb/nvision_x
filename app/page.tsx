@@ -10,29 +10,32 @@ import Faqs from "./components/sections/Faqs";
 import PreviousSponsors from "./components/sections/PreviousSponsors";
 import Highlights from "./components/sections/Highlights";
 import Schedule from "./components/sections/Schedule";
+import Hosts from "./components/sections/Hosts";
 import Contact from "./components/sections/Contact";
 
 /**
- * nVisionX ’27 — the summit story, in the order set by the content brief:
- * hero → delegates → about → competitions → why attend → tech expo →
- * why exhibit → exhibitor registration → FAQs → previous sponsors →
- * previous edition → flow of the day → contact.
+ * nVisionX ’27 — page order agreed with the organising team:
+ * hero → about the summit → previous edition highlights → competitions →
+ * delegate registration → why attend → tech expo → exhibitor registration →
+ * why exhibit → previous sponsors → FAQs → flow of the day →
+ * IIT Hyderabad + Elan & nVision → contact.
  */
 export default function Home() {
   return (
     <>
       <Hero />
-      <Delegate />
       <About />
+      <Highlights />
       <Competitions />
+      <Delegate />
       <WhyAttend />
       <TechExpo />
-      <WhyExhibit />
       <ExhibitorRegistration />
-      <Faqs />
+      <WhyExhibit />
       <PreviousSponsors />
-      <Highlights />
+      <Faqs />
       <Schedule />
+      <Hosts />
       <Contact />
     </>
   );

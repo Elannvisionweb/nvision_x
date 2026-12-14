@@ -58,7 +58,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#0c0c10",
-  colorScheme: "light",
+  // The design has its own light and dark sections. "only light" is the
+  // documented opt-out from browser auto-darkening (Chrome Auto Dark Theme).
+  colorScheme: "only light",
 };
 
 /**

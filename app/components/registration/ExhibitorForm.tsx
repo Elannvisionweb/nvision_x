@@ -193,7 +193,7 @@ export default function ExhibitorForm({ idPrefix }: { idPrefix: string }) {
           </Link>{" "}
           is awaiting approval.
         </p>
-        <button type="submit" className="btn btn-violet btn-lg w-full sm:w-auto" disabled={status === "submitting"}>
+        <button type="submit" className="btn btn-blue btn-lg w-full sm:w-auto" disabled={status === "submitting"}>
           {status === "submitting" ? (
             <>
               <LoaderCircle className="size-5 animate-[spin_0.9s_linear_infinite]" aria-hidden="true" />

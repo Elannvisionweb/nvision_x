@@ -8,8 +8,8 @@ import { cta } from "@/content/site";
 
 export default function Delegate() {
   return (
-    <section id="delegates" data-nav="top" aria-labelledby="delegates-title" className="relative bg-paper py-20 sm:py-28">
-      <PixelEdge color="var(--color-paper)" seed={3} />
+    <section id="delegates" aria-labelledby="delegates-title" className="relative bg-lilac pb-24 pt-20 sm:pb-32 sm:pt-28">
+      <PixelEdge color="var(--color-lilac)" seed={3} />
       <div className="shell">
         <div
           data-reveal="scale"
@@ -20,7 +20,7 @@ export default function Delegate() {
           <div className="relative grid lg:grid-cols-12">
             <div className="px-6 pb-12 pt-10 sm:px-12 sm:pt-14 lg:col-span-7 lg:px-14 lg:pb-14 lg:pt-16">
               <p className="eyebrow text-lime">
-                <span className="eyebrow-index">01</span>
+                <span className="eyebrow-index">04</span>
                 Summit Delegates
               </p>
               <h2 id="delegates-title" data-reveal="words" className="h-section mt-6 max-w-[14ch]">

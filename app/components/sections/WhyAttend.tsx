@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import PixelEdge from "../ui/PixelEdge";
 import { Words } from "../ui/Words";
 import { whyAttend } from "@/content/copy";
 import { isMediaReady, media } from "@/content/media";
@@ -10,7 +11,7 @@ const tones = [
   { bg: "bg-violet", fg: "text-lime" },
   { bg: "bg-blue", fg: "text-lime" },
   { bg: "bg-lime", fg: "text-ink" },
-  { bg: "bg-ink", fg: "text-lilac" },
+  { bg: "bg-lilac", fg: "text-ink" },
 ];
 
 function Motif({ index, className = "" }: { index: number; className?: string }) {
@@ -69,14 +70,15 @@ export default function WhyAttend() {
   }, []);
 
   return (
-    <section id="why-attend" aria-labelledby="why-attend-title" className="relative bg-paper py-24 sm:py-32">
+    <section id="why-attend" aria-labelledby="why-attend-title" className="theme-dark grain relative bg-ink py-24 text-cloud sm:py-32">
+      <PixelEdge color="var(--color-ink)" seed={5} />
       <div className="shell">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
-              <p data-reveal="" className="eyebrow text-stone">
-                <span className="eyebrow-index text-ink">04</span>
-                Why attend
+              <p data-reveal="" className="eyebrow text-cloud/70">
+                <span className="eyebrow-index text-cloud">05</span>
+                nVisionX ’27
               </p>
               <h2 id="why-attend-title" data-reveal="words" className="h-section mt-6 max-w-[12ch]">
                 <Words text={whyAttend.title} />
@@ -90,21 +92,21 @@ export default function WhyAttend() {
                       <div
                         key={item.title}
                         className={`grid aspect-square place-items-center rounded-[1.5rem] transition-all duration-700 ease-out-expo ${
-                          on ? `${tones[i].bg} scale-100` : "scale-[0.94] bg-paper-2"
+                          on ? `${tones[i].bg} scale-100` : "scale-[0.94] bg-cloud/[0.06]"
                         } ${i === 1 || i === 2 ? "rounded-tr-[4rem]" : "rounded-bl-[4rem]"}`}
                       >
                         <Motif
                           index={i}
                           className={`size-1/2 transition-all duration-700 ease-out-expo ${
-                            on ? `${tones[i].fg} rotate-0 scale-100` : "-rotate-12 scale-90 text-ink/15"
+                            on ? `${tones[i].fg} rotate-0 scale-100` : "-rotate-12 scale-90 text-cloud/20"
                           }`}
                         />
                       </div>
                     );
                   })}
                 </div>
-                <p className="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-stone">
-                  <span className="text-ink">0{active + 1}</span> / 0{whyAttend.items.length}
+                <p className="mt-6 font-mono text-xs uppercase tracking-[0.14em] text-cloud/60">
+                  <span className="text-lime">0{active + 1}</span> / 0{whyAttend.items.length}
                 </p>
               </div>
             </div>
@@ -118,7 +120,7 @@ export default function WhyAttend() {
                   itemsRef.current[i] = el;
                 }}
                 data-index={i}
-                className="flex border-t border-ink/12 py-10 lg:min-h-[52vh] lg:items-center lg:py-16"
+                className="flex border-t border-cloud/12 py-10 lg:min-h-[52vh] lg:items-center lg:py-16"
               >
                 <div data-reveal="" className="grid gap-6 sm:grid-cols-[auto_1fr] sm:gap-8">
                   <div
@@ -130,7 +132,7 @@ export default function WhyAttend() {
                   <span
                     aria-hidden="true"
                     className={`numeral hidden text-[4.5rem] leading-[0.8] transition-colors duration-500 lg:block ${
-                      i === active ? "text-violet" : "text-ink/15"
+                      i === active ? "text-lime" : "text-cloud/15"
                     }`}
                   >
                     0{i + 1}
@@ -139,7 +141,7 @@ export default function WhyAttend() {
                     <h3 className="text-[clamp(1.5rem,2.4vw,2.25rem)] font-semibold leading-[1.08] tracking-[-0.035em]">
                       {item.title}
                     </h3>
-                    <p className="lead mt-4 max-w-xl text-stone">{item.body}</p>
+                    <p className="lead mt-4 max-w-xl text-cloud/75">{item.body}</p>
                   </div>
                 </div>
               </li>
