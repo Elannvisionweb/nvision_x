@@ -105,8 +105,15 @@ export async function onRequestPost(context: EventContext): Promise<Response> {
     consent: values.consent === "yes",
   };
 
-  const webhook = env.EXHIBITOR_WEBHOOK_URL ?? (typeof process !== "undefined" ? process.env?.EXHIBITOR_WEBHOOK_URL : undefined);
-  const isProduction = env.NODE_ENV === "production" || (typeof process !== "undefined" && process.env?.NODE_ENV === "production");
+  const webhook = (env.EXHIBITOR_WEBHOOK_URL ?? (typeof process !== "undefined" ? process.env?.EXHIBITOR_WEBHOOK_URL : undefined))?.trim();
+  let isLocal = false;
+  try {
+    const hostname = new URL(request.url).hostname;
+    isLocal = hostname === "localhost" || hostname === "127.0.0.1";
+  } catch {
+    isLocal = false;
+  }
+  const isProduction = !isLocal || env.NODE_ENV === "production" || (typeof process !== "undefined" && process.env?.NODE_ENV === "production");
 
   if (!webhook) {
     if (!isProduction) {
@@ -128,6 +135,16 @@ export async function onRequestPost(context: EventContext): Promise<Response> {
       signal: AbortSignal.timeout(10_000),
     });
     if (!response.ok) throw new Error(`Webhook responded with status ${response.status}`);
+    const contentType = response.headers.get("content-type")?.toLowerCase() ?? "";
+    if (contentType.includes("text/html")) {
+      throw new Error("Webhook returned HTML instead of an API response (check Apps Script access permissions)");
+    }
+    if (contentType.includes("application/json")) {
+      const result = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      if (result && result.ok === false) {
+        throw new Error(result.error || "Webhook reported failure");
+      }
+    }
   } catch (error) {
     // Log the failure only — never the submission contents.
     console.error("[exhibitor] Forwarding failed:", error instanceof Error ? error.message : "unknown error");
