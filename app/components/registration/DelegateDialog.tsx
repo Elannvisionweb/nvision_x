@@ -19,7 +19,8 @@ export default function DelegateDialog({
   onClose: () => void;
   getReturnFocus?: () => HTMLElement | null;
 }) {
-  const hasLink = registration.delegateUrl.length > 0;
+  const links = registration.delegateLinks.filter((item) => item.href.length > 0);
+  const hasSingleLink = links.length === 0 && registration.delegateUrl.length > 0;
 
   return (
     <Dialog
@@ -70,7 +71,34 @@ export default function DelegateDialog({
 
         <div className="mt-8 rounded-2xl border border-cloud/20 bg-cobalt/60 p-5 sm:p-6" style={css({ "--i": 5 })}>
           <p className="text-sm text-cloud/90">{delegate.ctaText}</p>
-          {hasLink ? (
+          {links.length > 0 ? (
+            <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+              {links.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex h-full items-center justify-between gap-3 rounded-xl bg-lime px-4 py-3.5 text-ink transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-cloud active:scale-[0.98]"
+                  >
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold leading-snug tracking-[-0.015em]">
+                        {item.label}
+                      </span>
+                      {item.description ? (
+                        <span className="mt-0.5 block text-xs text-ink/75">{item.description}</span>
+                      ) : null}
+                    </span>
+                    <ArrowUpRight
+                      className="size-4 flex-none transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : hasSingleLink ? (
             <a href={registration.delegateUrl} target="_blank" rel="noopener noreferrer" className="btn btn-lime mt-5">
               <span>{cta.delegate}</span>
               <ArrowUpRight className="btn-icon btn-icon-diag size-[1.1em]" aria-hidden="true" />

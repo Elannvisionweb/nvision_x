@@ -51,12 +51,41 @@ export const eventSchema = {
   addressCountry: "IN",
 };
 
+export type RegistrationLink = {
+  label: string;
+  description?: string;
+  href: string;
+};
+
 export const registration = {
   /**
    * Approved Summit Delegate registration URL (external form or ticketing page).
-   * While empty, the "Register as Summit Delegate" dialog shows a placeholder.
+   * Used as a fallback when `delegateLinks` is empty.
    */
   delegateUrl: "",
+  /** Approved Unstop registration links shown in the Summit Delegate dialog. */
+  delegateLinks: [
+    {
+      label: "nVisionX ’27 Tech Summit",
+      description: "Main summit registration",
+      href: "https://unstop.com/p/nvisionx-27-tech-summit-elan-nvision-2027-elan-nvision-1870291",
+    },
+    {
+      label: "Greenko Sustainability Challenge",
+      description: "Competition registration",
+      href: "https://unstop.com/p/nvisionx27-greenko-sustainability-challenge-elan-nvision-2027-iit-hyderabad-1870228",
+    },
+    {
+      label: "Case Study",
+      description: "Competition registration",
+      href: "https://unstop.com/p/nvisionx27-case-study-elan-nvision-2027-elan-nvision-1870224",
+    },
+    {
+      label: "Poster Presentation",
+      description: "Competition registration",
+      href: "https://unstop.com/p/nvisionx27-poster-presentation-elan-nvision-2027-elan-nvision-1870230",
+    },
+  ] as RegistrationLink[],
 } as const;
 
 export type ContactPerson = { name: string; role?: string; phone: string };
