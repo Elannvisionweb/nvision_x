@@ -49,39 +49,40 @@ export const about = {
 
 export type Competition = {
   id: string;
+  /** Which FormatGlyph illustration the card uses. */
+  glyph: string;
   title: string;
-  tagline: string;
   body: string;
+  /** Registration page (Unstop). */
+  href: string;
 };
 
+/** Competitions as listed in the nVisionX’27 Competitions document. */
 export const competitions = {
   title: "Turn ideas into impact.",
   intro:
     "nVisionX ’27 invites participants to think critically, communicate original ideas and approach real-world challenges from fresh perspectives. Explore the competition formats and find the platform that best brings your creativity, research and problem-solving skills to the forefront.",
   items: [
     {
-      id: "design-challenge",
-      title: "Design Challenge",
-      tagline: "Imagine, design and create with purpose.",
-      body: "The Design Challenge encourages participants to approach a defined problem with fresh perspectives, apply design thinking and develop thoughtful concepts that balance creativity with practical considerations.",
-    },
-    {
-      id: "poster-presentations",
-      title: "Poster Presentations",
-      tagline: "Make your ideas visible.",
-      body: "Poster Presentations offer participants an opportunity to communicate research, concepts and innovative work through compelling visual storytelling. Present the key aspects of your work clearly and engage with an audience interested in new ideas.",
+      id: "greenko-sustainability-challenge",
+      glyph: "design-challenge",
+      title: "Greenko Sustainability Challenge",
+      body: "A hackathon-style competition where teams develop and submit an initial solution, then participate in an on-campus challenge round. During this round, teams work on additional changes within a given timeframe. Teams are evaluated and shortlisted for the final presentation during nVisionX’27.",
+      href: "https://unstop.com/p/nvisionx27-greenko-sustainability-challenge-elan-nvision-2027-iit-hyderabad-1870228",
     },
     {
       id: "case-study",
-      title: "Case Study",
-      tagline: "Analyse the challenge. Build the case. Propose a way forward.",
-      body: "In the Case Study competition, participants examine a real-world situation, interpret the information available and develop a structured, evidence-informed solution.",
+      glyph: "case-study",
+      title: "Case Study Competition",
+      body: "A research-driven competition that challenges participants to analyse a case, identify key issues, and develop practical, well-reasoned solutions. Shortlisted teams get the opportunity to present their recommendations during nVisionX’27 at IIT Hyderabad.",
+      href: "https://unstop.com/p/nvisionx27-case-study-elan-nvision-2027-elan-nvision-1870224",
     },
     {
-      id: "paper-presentations",
-      title: "Paper Presentations",
-      tagline: "Put your research into conversation.",
-      body: "Paper Presentations provide a platform to share research findings, technical work and original ideas, explain their significance and respond to questions from an engaged audience.",
+      id: "poster-presentation",
+      glyph: "poster-presentations",
+      title: "Poster Presentation",
+      body: "A platform for students, researchers, and professionals to present their research, ideas, and innovative work through poster presentations. Participants get an opportunity to showcase their work and engage with academicians, researchers, and industry experts during nVisionX’27.",
+      href: "https://unstop.com/p/nvisionx27-poster-presentation-elan-nvision-2027-elan-nvision-1870230",
     },
   ] satisfies Competition[],
 };
