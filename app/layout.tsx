@@ -29,6 +29,7 @@ const unbounded = Unbounded({
 });
 
 const siteUrl = getSiteUrl();
+const ICON_VERSION = 2;
 
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
@@ -54,6 +55,17 @@ export const metadata: Metadata = {
   },
   formatDetection: { telephone: false, email: false, address: false },
   category: "technology",
+  // nVisionX favicon set in public/. Bump ICON_VERSION whenever the icons
+  // change so browsers that cached the old ones fetch the new files.
+  icons: {
+    icon: [
+      { url: `/favicon.ico?v=${ICON_VERSION}`, sizes: "16x16 32x32" },
+      { url: `/favicon.svg?v=${ICON_VERSION}`, type: "image/svg+xml" },
+      { url: `/favicon-32.png?v=${ICON_VERSION}`, type: "image/png", sizes: "32x32" },
+      { url: `/favicon-192.png?v=${ICON_VERSION}`, type: "image/png", sizes: "192x192" },
+    ],
+    apple: [{ url: `/apple-touch-icon.png?v=${ICON_VERSION}`, sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export const viewport: Viewport = {
