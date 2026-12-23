@@ -5,7 +5,7 @@ import Header from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import MotionRuntime from "./components/motion/MotionRuntime";
 import { RegistrationProvider } from "./components/registration/RegistrationProvider";
-import { eventSchema, site } from "@/content/site";
+import { contact, eventSchema, site } from "@/content/site";
 import { getSiteUrl } from "@/lib/site-url";
 
 const geist = Geist({
@@ -43,15 +43,25 @@ export const metadata: Metadata = {
   keywords: ["nVisionX", "nVisionX 2027", "Tech Summit", "Sustainability", "Artificial Intelligence", "IIT Hyderabad", "Elan & nVision"],
   openGraph: {
     type: "website",
+    url: "/",
     siteName: site.name,
     title: `${site.name} — ${site.theme}`,
     description: site.description,
     locale: "en_IN",
+    images: [
+      {
+        url: `/og-image.png?v=${ICON_VERSION}`,
+        width: 1200,
+        height: 630,
+        alt: `${site.name} — ${site.summit} on ${site.theme}, ${site.organiser}, ${site.institutionShort}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} — ${site.theme}`,
     description: site.description,
+    images: [`/og-image.png?v=${ICON_VERSION}`],
   },
   formatDetection: { telephone: false, email: false, address: false },
   category: "technology",
@@ -59,10 +69,12 @@ export const metadata: Metadata = {
   // change so browsers that cached the old ones fetch the new files.
   icons: {
     icon: [
-      { url: `/favicon.ico?v=${ICON_VERSION}`, sizes: "16x16 32x32" },
+      { url: `/favicon.ico?v=${ICON_VERSION}`, sizes: "16x16 32x32 48x48" },
       { url: `/favicon.svg?v=${ICON_VERSION}`, type: "image/svg+xml" },
       { url: `/favicon-32.png?v=${ICON_VERSION}`, type: "image/png", sizes: "32x32" },
+      { url: `/favicon-48.png?v=${ICON_VERSION}`, type: "image/png", sizes: "48x48" },
       { url: `/favicon-192.png?v=${ICON_VERSION}`, type: "image/png", sizes: "192x192" },
+      { url: `/favicon-512.png?v=${ICON_VERSION}`, type: "image/png", sizes: "512x512" },
     ],
     apple: [{ url: `/apple-touch-icon.png?v=${ICON_VERSION}`, sizes: "180x180", type: "image/png" }],
   },
@@ -82,29 +94,64 @@ export const viewport: Viewport = {
 const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var m=localStorage.getItem('nvx-motion');if(m==='off'||(!m&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)){d.dataset.motion='off'}}catch(e){}})();`;
 
 /**
- * schema.org Event — emitted only once an approved start date is configured
- * in content/site.ts. Guessed facts are never published as structured data.
+ * schema.org structured data — always publishes WebSite + Organization, and adds
+ * Event once an approved start date is configured in content/site.ts.
  */
-function eventJsonLd(): string | null {
-  if (!eventSchema.startDate) return null;
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "Event",
-    name: site.name,
-    description: site.description,
-    startDate: eventSchema.startDate,
-    ...(eventSchema.endDate ? { endDate: eventSchema.endDate } : {}),
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    eventStatus: "https://schema.org/EventScheduled",
+function siteJsonLd(): string {
+  const organization = {
+    "@type": "Organization",
+    "@id": `${siteUrl}/#organization`,
+    name: `${site.brand} — ${site.organiser}`,
+    url: siteUrl,
+    logo: `${siteUrl}/favicon-512.png?v=${ICON_VERSION}`,
+    parentOrganization: {
+      "@type": "CollegeOrUniversity",
+      name: site.institution,
+    },
     location: {
       "@type": "Place",
       name: eventSchema.locationName,
-      address: { "@type": "PostalAddress", addressRegion: eventSchema.addressRegion, addressCountry: eventSchema.addressCountry },
+      address: {
+        "@type": "PostalAddress",
+        addressRegion: eventSchema.addressRegion,
+        addressCountry: eventSchema.addressCountry,
+      },
     },
-    organizer: { "@type": "Organization", name: site.organiser, url: site.links.elan },
-    ...(siteUrl ? { url: siteUrl } : {}),
+    ...(contact.social.length > 0 ? { sameAs: contact.social.map((s) => s.href) } : {}),
   };
-  return JSON.stringify(data).replace(/</g, "\\u003c");
+
+  const website = {
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    name: site.name,
+    url: siteUrl,
+    description: site.description,
+    publisher: { "@id": `${siteUrl}/#organization` },
+  };
+
+  const graph: Record<string, unknown>[] = [website, organization];
+
+  if (eventSchema.startDate) {
+    graph.push({
+      "@type": "Event",
+      name: site.name,
+      description: site.description,
+      startDate: eventSchema.startDate,
+      ...(eventSchema.endDate ? { endDate: eventSchema.endDate } : {}),
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      eventStatus: "https://schema.org/EventScheduled",
+      image: [`${siteUrl}/og-image.png?v=${ICON_VERSION}`],
+      location: {
+        "@type": "Place",
+        name: eventSchema.locationName,
+        address: { "@type": "PostalAddress", addressRegion: eventSchema.addressRegion, addressCountry: eventSchema.addressCountry },
+      },
+      organizer: { "@type": "Organization", name: site.organiser, url: site.links.elan },
+      url: siteUrl,
+    });
+  }
+
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
 }
 
 export default function RootLayout({
@@ -112,7 +159,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = eventJsonLd();
+  const jsonLd = siteJsonLd();
   return (
     <html
       lang="en-IN"
@@ -122,7 +169,7 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
-        {jsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} /> : null}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       </head>
       <body>
         <a
