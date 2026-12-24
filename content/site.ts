@@ -20,7 +20,7 @@ export const site = {
   description:
     "nVisionX ’27 — the Annual Tech Summit on Sustainability and Impacts of AI, organised by Elan & nVision at the Indian Institute of Technology Hyderabad.",
   /** Official event date. Leave `null` until it is officially finalised. */
-  eventDate: null as string | null,
+  eventDate: "9 January 2027" as string | null,
   links: {
     elan: "https://elan.org.in",
   },
@@ -43,8 +43,8 @@ export const placeholders = {
  * until `startDate` is set — never publish guessed dates.
  */
 export const eventSchema = {
-  /** ISO 8601 date-time with offset, in the form "YYYY-MM-DDTHH:mm:ss+05:30". */
-  startDate: null as string | null,
+  /** ISO 8601 date or date-time with offset (e.g. "2027-01-09" or "2027-01-09T09:00:00+05:30"). */
+  startDate: "2027-01-09" as string | null,
   endDate: null as string | null,
   locationName: "Indian Institute of Technology Hyderabad",
   addressRegion: "Telangana",
