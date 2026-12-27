@@ -22,8 +22,14 @@ export const site = {
   /** Official event date. Leave `null` until it is officially finalised. */
   eventDate: "9 January 2027" as string | null,
   links: {
-    elan: "https://elan.org.in",
+    elan: "https://elannvision.org",
+    iith: "https://www.iith.ac.in",
   },
+} as const;
+
+export const sections = {
+  /** Set to `true` to show the "Flow of the Day" schedule section once timings are ready. */
+  showSchedule: false,
 } as const;
 
 /** Visible placeholder labels for information that is not yet confirmed. */
@@ -93,11 +99,15 @@ export type SocialLink = { label: string; href: string };
 
 export const contact = {
   /** Add confirmed contact persons, e.g. { name: "…", phone: "+91 …" }. */
-  persons: [] as ContactPerson[],
+  persons: [
+    { name: "Akhil", phone: "+91 97049 60508" },
+  ] as ContactPerson[],
   /** Official nVisionX email address. */
-  email: "",
+  email: "elan.nvision.events@sa.iith.ac.in",
   /** Official social media links, e.g. { label: "Instagram", href: "https://…" }. */
-  social: [] as SocialLink[],
+  social: [
+    { label: "Instagram", href: "https://www.instagram.com/nvisionx_iith/" },
+  ] as SocialLink[],
 };
 
 export type NavItem = { label: string; href: string; id: string };

@@ -5,7 +5,7 @@ import PixelEdge from "../ui/PixelEdge";
 import Placeholder from "../ui/Placeholder";
 import SectionHeader from "../ui/SectionHeader";
 import { contactCopy, delegate } from "@/content/copy";
-import { contact, cta, placeholders } from "@/content/site";
+import { contact, cta, placeholders, sections } from "@/content/site";
 
 export default function Contact() {
   const blocks = [
@@ -79,7 +79,7 @@ export default function Contact() {
       <div className="shell">
         <SectionHeader
           id="contact-title"
-          index="12"
+          index={sections.showSchedule ? "12" : "11"}
           label="Get in touch"
           title={contactCopy.title}
           layout="split"

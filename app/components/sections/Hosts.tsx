@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import ModuleArt from "../brand/ModuleArt";
 import PixelEdge from "../ui/PixelEdge";
 import { about } from "@/content/copy";
@@ -62,9 +63,18 @@ export default function Hosts() {
                 </p>
               </div>
               <p className="mt-6 max-w-xl text-stone">{about.iith}</p>
-              <div className="mt-8 w-fit">
+              <a
+                href={site.links.iith}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-8 inline-flex w-fit flex-col gap-3 rounded-xl transition-opacity hover:opacity-85"
+              >
                 <Image src="/iith_logo.png" alt="Indian Institute of Technology Hyderabad logo" width={2000} height={517} sizes="208px" className="h-auto w-52" />
-              </div>
+                <span className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.12em] text-ink/75 group-hover:text-violet">
+                  iith.ac.in <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </span>
+              </a>
             </div>
           </article>
 
@@ -79,7 +89,18 @@ export default function Hosts() {
               <h2 id="about-elan" className="h-card text-[clamp(1.5rem,2.2vw,2rem)]">
                 {about.elanTitle}
               </h2>
-              <Image src="/elan_logo1.svg" alt="Elan & nVision logo" width={583} height={283} className="h-auto w-28 flex-none sm:w-32" unoptimized />
+              <a
+                href={site.links.elan}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-none flex-col items-end gap-2 rounded-lg transition-opacity hover:opacity-85"
+              >
+                <Image src="/elan_logo1.svg" alt="Elan & nVision logo" width={583} height={283} className="h-auto w-28 flex-none sm:w-32" unoptimized />
+                <span className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.12em] text-cloud/70 group-hover:text-lime">
+                  elannvision.org <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </span>
+              </a>
             </div>
             <p className="mb-10 mt-6 max-w-xl text-cloud/80">{about.elan}</p>
             <dl className="mt-auto grid grid-cols-[1fr_0.8fr_1.6fr] gap-4 border-t border-cloud/12 pt-8">

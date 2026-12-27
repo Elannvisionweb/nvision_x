@@ -53,13 +53,24 @@ export default function Footer() {
               >
                 <Image src="/elan_logo1.svg" alt="Elan & nVision, IIT Hyderabad" width={583} height={283} className="h-auto w-36" />
                 <span className="mt-3 inline-flex items-center gap-1 text-xs text-cloud/70 group-hover:text-cloud">
-                  elan.org.in <ArrowUpRight className="size-3" aria-hidden="true" />
+                  elannvision.org <ArrowUpRight className="size-3" aria-hidden="true" />
                   <span className="sr-only">(opens in a new tab)</span>
                 </span>
               </a>
-              <div className="mt-6 w-fit rounded-xl bg-cloud px-3 py-2.5">
-                <Image src="/iith_logo.png" alt="Indian Institute of Technology Hyderabad" width={2000} height={517} sizes="160px" className="h-auto w-40" />
-              </div>
+              <a
+                href={site.links.iith}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-6 block w-fit transition-opacity hover:opacity-85"
+              >
+                <span className="block w-fit rounded-xl bg-cloud px-3 py-2.5">
+                  <Image src="/iith_logo.png" alt="Indian Institute of Technology Hyderabad" width={2000} height={517} sizes="160px" className="h-auto w-40" />
+                </span>
+                <span className="mt-2.5 inline-flex items-center gap-1 text-xs text-cloud/70 group-hover:text-cloud">
+                  iith.ac.in <ArrowUpRight className="size-3" aria-hidden="true" />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </span>
+              </a>
             </div>
             <div>
               <h2 className="eyebrow text-cloud/70">Legal</h2>
@@ -93,10 +104,10 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bookend: the wordmark from the hero, running off the bottom edge. */}
-      <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden">
+      {/* Bookend: the wordmark from the hero. */}
+      <div aria-hidden="true" className="pointer-events-none select-none overflow-hidden px-4 pb-6 pt-2 sm:pb-8">
         <p
-          className="translate-y-[16%] whitespace-nowrap text-center font-display text-[13.6vw] font-semibold leading-[0.78] tracking-[-0.06em]"
+          className="whitespace-nowrap text-center font-display text-[clamp(2.5rem,12.2vw,11.5rem)] font-semibold leading-[0.95] tracking-[-0.06em]"
         >
           nVision<span className="text-lime">X</span>
           <span className="ml-[0.16em]">’27</span>

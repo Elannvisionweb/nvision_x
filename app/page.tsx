@@ -12,6 +12,7 @@ import Highlights from "./components/sections/Highlights";
 import Schedule from "./components/sections/Schedule";
 import Hosts from "./components/sections/Hosts";
 import Contact from "./components/sections/Contact";
+import { sections } from "@/content/site";
 
 /**
  * nVisionX ’27 — page order agreed with the organising team:
@@ -34,7 +35,7 @@ export default function Home() {
       <WhyExhibit />
       <PreviousSponsors />
       <Faqs />
-      <Schedule />
+      {sections.showSchedule ? <Schedule /> : null}
       <Hosts />
       <Contact />
     </>

@@ -1,9 +1,9 @@
-import { Camera, IdCard, Package, ScrollText, type LucideIcon } from "lucide-react";
+import { IdCard, Package, ScrollText, type LucideIcon } from "lucide-react";
 import { delegate } from "@/content/copy";
 
-const icons: LucideIcon[] = [IdCard, ScrollText, Package, Camera];
+const icons: LucideIcon[] = [IdCard, ScrollText, Package];
 
-/** The four delegate registration benefits, each in a modular tile. */
+/** The delegate registration benefits, each in a modular tile. */
 export default function BenefitList({
   tone = "blue",
   className = "",
@@ -27,7 +27,7 @@ export default function BenefitList({
           <li
             key={benefit}
             {...(reveal ? { "data-reveal": "", style: { "--i": i + 2 } as React.CSSProperties } : {})}
-            className={`group flex items-center gap-4 rounded-2xl border p-3 pr-5 transition-colors duration-300 ${tile}`}
+            className={`group flex items-center gap-4 rounded-2xl border p-3 pr-5 transition-colors duration-300 last:odd:sm:col-span-2 ${tile}`}
           >
             <span
               className={`grid size-12 flex-none place-items-center rounded-xl rounded-br-[1.5rem] transition-[border-radius] duration-500 ease-out-expo group-hover:rounded-br-xl group-hover:rounded-tl-[1.5rem] ${iconWrap}`}

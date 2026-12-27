@@ -17,12 +17,10 @@ export const delegate = {
   title: "Register as a Summit Delegate",
   body: "Be part of nVisionX ’27 and experience a summit bringing together technology, research and ideas for a sustainable future. Register as a Summit Delegate to participate in the summit, explore innovations, interact with fellow attendees and make the most of the event.",
   benefitsTitle: "Delegate Registration Benefits",
-  // NOTE: confirm these are approved inclusions before publication.
   benefits: [
     "Summit Delegate ID Card",
     "Participation Certificate",
     "Entry Kit",
-    "Photobooth Photograph",
   ],
   ctaEyebrow: "Register as Summit Delegate",
   ctaText:
