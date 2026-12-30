@@ -46,9 +46,9 @@ export const highlightItems: Highlight[] = [
   },
 ];
 
-/** The official nVisionX ’26 summit booklet, already part of the project. */
+/** The official nVisionX ’27 brochure (PDF). */
 export const previousBooklet = {
   href: "/summit-booklet.pdf",
-  label: "nVisionX ’26 summit booklet",
-  meta: "PDF · 4.8 MB",
+  label: "nVisionX ’27 brochure",
+  meta: "PDF · 5.5 MB",
 };
