@@ -53,6 +53,13 @@ export type Competition = {
   body: string;
   /** Registration page (Unstop). */
   href: string;
+  /** Poster image shown on the competition card. */
+  image: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
 };
 
 /** Competitions as listed in the nVisionX’27 Competitions document. */
@@ -67,6 +74,12 @@ export const competitions = {
       title: "Greenko Sustainability Challenge",
       body: "A hackathon-style competition where teams develop and submit an initial solution, then participate in an on-campus challenge round. During this round, teams work on additional changes within a given timeframe. Teams are evaluated and shortlisted for the final presentation during nVisionX’27.",
       href: "https://unstop.com/p/nvisionx27-greenko-sustainability-challenge-elan-nvision-2027-iit-hyderabad-1870228",
+      image: {
+        src: "/competitions/sustainability-challenge.jpg",
+        alt: "Clean energy microgrid with solar panels, wind turbines, battery storage, and EV charging for the Greenko Sustainability Challenge",
+        width: 661,
+        height: 360,
+      },
     },
     {
       id: "case-study",
@@ -74,6 +87,12 @@ export const competitions = {
       title: "Case Study Competition",
       body: "A research-driven competition that challenges participants to analyse a case, identify key issues, and develop practical, well-reasoned solutions. Shortlisted teams get the opportunity to present their recommendations during nVisionX’27 at IIT Hyderabad.",
       href: "https://unstop.com/p/nvisionx27-case-study-elan-nvision-2027-elan-nvision-1870224",
+      image: {
+        src: "/competitions/case-study.jpg",
+        alt: "High-performance AI data center topology diagram for the Case Study Competition",
+        width: 645,
+        height: 360,
+      },
     },
     {
       id: "poster-presentation",
@@ -81,6 +100,12 @@ export const competitions = {
       title: "Poster Presentation",
       body: "A platform for students, researchers, and professionals to present their research, ideas, and innovative work through poster presentations. Participants get an opportunity to showcase their work and engage with academicians, researchers, and industry experts during nVisionX’27.",
       href: "https://unstop.com/p/nvisionx27-poster-presentation-elan-nvision-2027-elan-nvision-1870230",
+      image: {
+        src: "/competitions/poster-presentation.jpg",
+        alt: "Research poster presentation hall featuring AI for sustainability posters",
+        width: 1344,
+        height: 756,
+      },
     },
   ] satisfies Competition[],
 };

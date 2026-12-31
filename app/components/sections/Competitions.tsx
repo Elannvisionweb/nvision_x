@@ -1,5 +1,5 @@
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import FormatGlyph from "../brand/FormatGlyph";
 import PixelEdge from "../ui/PixelEdge";
 import SectionHeader from "../ui/SectionHeader";
 import { competitions } from "@/content/copy";
@@ -61,24 +61,31 @@ export default function Competitions() {
                       <span>0{i + 1}</span>
                       <span>Format</span>
                     </div>
-                    <FormatGlyph
-                      id={item.glyph}
-                      className="mt-8 size-24 text-[var(--accent)] transition-colors duration-500 group-hover:text-[var(--on-accent)] sm:size-28"
-                    />
-                    <h3 id={`${item.id}-title`} className="mt-12 text-[1.625rem] font-semibold leading-tight tracking-[-0.035em]">
+                    <div className="mt-5 relative aspect-video w-full overflow-hidden rounded-2xl bg-ink/40 ring-1 ring-cloud/15">
+                      <Image
+                        src={item.image.src}
+                        alt={item.image.alt}
+                        fill
+                        sizes="(min-width: 768px) 30vw, 100vw"
+                        className="object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.03]"
+                      />
+                    </div>
+                    <h3 id={`${item.id}-title`} className="mt-6 text-[1.625rem] font-semibold leading-tight tracking-[-0.035em]">
                       {item.title}
                     </h3>
                     <p className="mt-4 text-[0.9375rem] leading-relaxed opacity-80">{item.body}</p>
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--on-accent)] transition-colors duration-500 group-hover:bg-[var(--on-accent)] group-hover:text-[var(--accent)]"
-                    >
-                      Register on Unstop
-                      <ArrowUpRight className="size-4" aria-hidden="true" />
-                      <span className="sr-only">for {item.title} (opens in a new tab)</span>
-                    </a>
+                    <div className="mt-auto pt-8">
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex w-fit items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--on-accent)] transition-colors duration-500 group-hover:bg-[var(--on-accent)] group-hover:text-[var(--accent)]"
+                      >
+                        Register on Unstop
+                        <ArrowUpRight className="size-4" aria-hidden="true" />
+                        <span className="sr-only">for {item.title} (opens in a new tab)</span>
+                      </a>
+                    </div>
                   </div>
                 </article>
               </li>
